@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+/* ================= Design tokens ================= */
+@theme {
+  --color-bg: #0a0605;
+  --color-bg2: #120a08;
+  --color-panel: #170d0a;
+  --color-panel2: #1f110c;
+  --color-line: rgb(255 120 40 / 0.18);
+  --color-ink: #fff4ea;
+  --color-muted: #b8a497;
+  --color-fire1: #ff2a00;
+  --color-fire2: #ff6a00;
+  --color-fire3: #ffb300;
+  --color-fire4: #ffe27a;
+  --color-ice: #7fdbff;
+  --color-ok: #3ddc84;
+  --color-bad: #ff4d4d;
+
+  --font-body: 'Cairo', system-ui, sans-serif;
+  --font-display: 'Lalezar', 'Cairo', sans-serif;
+  --font-en: 'Anton', Impact, sans-serif;
+
+  --animate-float: float 4s ease-in-out infinite;
+  --animate-float-slow: float 5s ease-in-out infinite;
+  --animate-spin-slow: spin 9s linear infinite;
+  --animate-pulse-soft: pulse-soft 3s ease-in-out infinite;
+  --animate-marquee: marquee 30s linear infinite;
+  --animate-blink: blink 1.4s infinite;
+  --animate-scanline: scanline 2s ease-in-out infinite;
+  --animate-hero-glow: hero-glow 4s ease-in-out infinite;
+  --animate-cd-pop: cd-pop 0.65s ease-out;
+  --animate-tap-pop: tap-pop 0.14s ease-out;
+
+  @keyframes float { 50% { transform: translateY(-14px); } }
+  @keyframes pulse-soft { 50% { transform: scale(1.08); opacity: 0.8; } }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+  @keyframes blink { 50% { opacity: 0.3; } }
+  @keyframes scanline { 0%, 100% { top: 0; } 50% { top: calc(100% - 3px); } }
+  @keyframes hero-glow { 50% { filter: brightness(1.12) saturate(1.1); } }
+  @keyframes cd-pop { 0% { transform: scale(2.4); opacity: 0; } 40% { transform: scale(1); opacity: 1; } 100% { transform: scale(0.85); opacity: 0.4; } }
+  @keyframes tap-pop { 50% { transform: scale(0.9) rotate(-3deg); filter: drop-shadow(0 0 50px rgb(255 170 0 / 0.95)); } }
+}
+
+/* ================= Custom utilities ================= */
+@utility bg-fire { background-image: linear-gradient(135deg, var(--color-fire1), var(--color-fire2) 55%, var(--color-fire3)); }
+@utility text-fire {
+  background-image: linear-gradient(135deg, var(--color-fire1), var(--color-fire2) 55%, var(--color-fire3));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+@utility text-fire-v {
+  background-image: linear-gradient(180deg, var(--color-fire4), var(--color-fire2) 55%, var(--color-fire1));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+@utility kicker {
+  display: inline-block; font-family: var(--font-en); letter-spacing: 0.18em; font-size: 0.78rem;
+  color: var(--color-fire2); text-transform: uppercase; direction: ltr; unicode-bidi: isolate;
+}
+
+/* ================= Base ================= */
+@layer base {
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; font-family: var(--font-body); color: var(--color-ink); line-height: 1.7; min-height: 100vh; overflow-x: hidden;
+    background:
+      radial-gradient(900px 600px at 85% -10%, rgb(255 70 0 / 0.18), transparent 60%),
+      radial-gradient(700px 500px at 0% 40%, rgb(255 140 0 / 0.07), transparent 60%),
+      var(--color-bg);
+  }
+  a { color: var(--color-fire3); }
+  * { scrollbar-width: thin; scrollbar-color: rgb(255 110 0 / 0.45) transparent; }
+  input { font-family: inherit; }
+}
+
+/* ================= Effects that need real CSS ================= */
+.ember { position: absolute; bottom: -10px; border-radius: 50%; opacity: 0.7;
+  background: radial-gradient(circle, #ffd27a, #ff5a00 60%, transparent 70%); animation: rise linear infinite; }
+@keyframes rise { 0% { transform: translate(0, 0) scale(1); opacity: 0; } 10% { opacity: 0.9; } 100% { transform: translate(40px, -105vh) scale(0.3); opacity: 0; } }
+
+.burst { position: fixed; z-index: 300; width: 8px; height: 8px; border-radius: 50%; pointer-events: none; animation: burst 0.85s ease-out forwards; }
+@keyframes burst { to { transform: translate(var(--dx), var(--dy)) scale(0.2); opacity: 0; } }
+
+.hero-ring {
+  background: conic-gradient(from 0deg, transparent, rgb(255 90 0 / 0.55), transparent 40%, rgb(255 190 0 / 0.4), transparent 75%);
+  -webkit-mask: radial-gradient(circle, transparent 60%, #000 61%, #000 64%, transparent 65%);
+  mask: radial-gradient(circle, transparent 60%, #000 61%, #000 64%, transparent 65%);
+}
+.hero-photo-mask {
+  -webkit-mask-image: radial-gradient(ellipse 85% 90% at 50% 50%, #000 60%, transparent 100%);
+  mask-image: radial-gradient(ellipse 85% 90% at 50% 50%, #000 60%, transparent 100%);
+}
+.stop-hidden { opacity: 0.04; filter: blur(8px); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
